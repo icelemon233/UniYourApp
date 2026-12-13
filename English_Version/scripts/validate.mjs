@@ -2,15 +2,11 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import {
-  commonFiles,
-  editionNames,
-  findRepositoryRoot,
-  skillName,
-} from './sync-versions.mjs';
+import { commonFiles, editionNames, findRepositoryRoot, skillName } from './sync-versions.mjs';
 
-const referenceFiles = ['engineering', 'ui', 'web', 'windows', 'verification', 'readme']
-  .map(name => `references/${name}.md`);
+const referenceFiles = ['engineering', 'ui', 'web', 'windows', 'verification', 'readme'].map(
+  (name) => `references/${name}.md`,
+);
 const packageFiles = [
   'SKILL.md',
   'AGENTS.md',
@@ -19,7 +15,14 @@ const packageFiles = [
   ...commonFiles,
 ].sort();
 const ignoredDirectories = new Set([
-  '.git', '.local', '.uni-your-app', '.uni-elegant-engineering', 'work', 'outputs', 'node_modules', '__pycache__',
+  '.git',
+  '.local',
+  '.uni-your-app',
+  '.uni-elegant-engineering',
+  'work',
+  'outputs',
+  'node_modules',
+  '__pycache__',
 ]);
 const errors = [];
 let linkCount = 0;
@@ -66,6 +69,18 @@ async function checkText(root, files, availableFiles = files) {
         JSON.parse(body);
       } catch {
         errors.push(`Invalid JSON: ${file}`);
+      }
+    }
+    if (/\.(?:mjs|js)$/.test(file)) {
+      // Parse the target without running any code from an installation being inspected.
+      try {
+        execFileSync(process.execPath, ['--input-type=module', '--check'], {
+          input: body,
+          windowsHide: true,
+          stdio: ['pipe', 'ignore', 'pipe'],
+        });
+      } catch {
+        errors.push(`Invalid JavaScript syntax: ${file}`);
       }
     }
     if (!file.endsWith('.md')) continue;
@@ -119,27 +134,32 @@ async function checkPackage(root) {
 }
 
 async function checkRepository(root) {
-  const rootEntries = (await fs.readdir(root)).filter(name => name !== '.git').sort();
+  const rootEntries = (await fs.readdir(root)).filter((name) => name !== '.git').sort();
   checkInventory(rootEntries, ['README.md', ...editionNames].sort(), 'Repository root');
   const files = await inventory(root);
   const expected = [
     'README.md',
-    ...editionNames.flatMap(name => packageFiles.map(file => `${name}/${file}`)),
+    ...editionNames.flatMap((name) => packageFiles.map((file) => `${name}/${file}`)),
   ].sort();
   checkInventory(files, expected, 'Repository');
   for (const name of editionNames) await checkPackage(path.join(root, name));
   for (const file of commonFiles) {
     const [left, right] = await Promise.all(
-      editionNames.map(name => fs.readFile(path.join(root, name, file))),
+      editionNames.map((name) => fs.readFile(path.join(root, name, file))),
     );
     if (!left.equals(right)) errors.push(`Language editions differ in common file ${file}`);
   }
   await checkText(root, ['README.md'], files);
   try {
     const tracked = execFileSync('git', ['-C', root, 'ls-files', '-z'], {
-      encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
     }).split('\0');
-    if (tracked.some(file => /(^|\/)(\.local|\.uni-your-app|\.uni-elegant-engineering|work|outputs)\//.test(file))) {
+    if (
+      tracked.some((file) =>
+        /(^|\/)(\.local|\.uni-your-app|\.uni-elegant-engineering|work|outputs)\//.test(file),
+      )
+    ) {
       errors.push('Private or generated material is tracked.');
     }
   } catch (error) {
@@ -159,7 +179,9 @@ try {
     console.error([...new Set(errors)].join('\n'));
     process.exitCode = 1;
   } else {
-    console.log(`Validated ${repository ? 'two language editions' : 'one standalone package'}, ${count} files, ${linkCount} local links.`);
+    console.log(
+      `Validated ${repository ? 'two language editions' : 'one standalone package'}, ${count} files, ${linkCount} local links.`,
+    );
   }
 } catch (error) {
   console.error(error.message);

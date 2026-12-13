@@ -22,6 +22,12 @@ Use with [shared UI](ui.md), reading only the affected sections.
 - Skeletons follow actual structure, themes, and responsive layout without fake interactive controls or repeated accessibility announcements. Both image success and failure end loading. Abort, failure, timeout, and navigation exit placeholders correctly; only current requests replace content.
 - Check actual installed APIs for Flutter Web and other multi-layer frameworks. Local text overrides may lose fallbacks, foreground overrides may restore overlays, and tall menus may be pushed over their triggers. Verify actual glyphs, states, and panel bounds.
 
+## Input and state
+
+- Handle IME composition, partially typed numbers, paste, and undo. Distinguish empty, zero, and invalid values. Validate structure when switching between JSON and form views. Keep invalid drafts editable and prevent export of the previous parsed object.
+- Bind previews and uploads to their file, project, and operation. Ignore stale results, allow retries after failures, revoke unused object URLs, and bound both caches and request sizes.
+- Check resources, content security policy, and actual origins during startup and recovery using the target build. Limit dependency discovery and development file watching to relevant entries, excluding generated output, fixtures, and old installers.
+
 ## Performance and charts
 
 - Compare equivalent baselines on the target browser, viewport, DPR, refresh rate, and renderer. Idle paints, automation wheel frequency, and recording frame rate do not establish application smoothness.

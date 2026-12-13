@@ -1,11 +1,11 @@
 ---
 name: uni-your-app
-description: "Build, refactor, and review application engineering and interfaces, write project READMEs, and configure design preferences. Preserve the existing stack and load only relevant engineering, UI, Web, Windows, verification, and documentation guidance; this is not a full delivery orchestrator."
+description: "Build, refactor, and review application engineering and interfaces, write project READMEs, and configure design preferences. Use the stack selected by the project or current task and load only relevant engineering, UI, Web, Windows, verification, and documentation guidance; this is not a full delivery orchestrator."
 ---
 
 # UniYourApp
 
-Preserve the product goal, existing stack, user work, and explicit project conventions. Read only the guidance needed for the current task and verify changes proportionately.
+Preserve the product goal, user work, and explicit project conventions. Retain the existing stack unless the current task explicitly selects a migration target. Read only the guidance needed for the current task and verify changes proportionately.
 
 **Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.**
 
@@ -43,7 +43,7 @@ node <skill>/scripts/config.mjs init --scope project --project <project>
 node <skill>/scripts/config.mjs ui --project <project> --lang en
 ```
 
-Replace and quote the paths correctly; see `config.mjs help` for other operations. The tool generates, validates, merges, and saves JSON. The agent maps effective preferences into the project's existing tokens and components rather than installing another runtime design system. The editor listens on loopback only, keeps changes as drafts, shows a diff before saving, and retains prior-file backups.
+Replace and quote the paths correctly; see `config.mjs help` for other operations. The tool generates, validates, merges, and saves JSON. The agent maps effective preferences into the project's existing tokens and components rather than installing another runtime design system. The editor listens on loopback only, keeps changes as drafts, shows a diff before saving, and retains prior-file backups. Use UTF-8 JSON up to 1 MiB per configuration and local image paths. The editor accepts individual images up to 8 MiB.
 
 ## Implement and finish
 

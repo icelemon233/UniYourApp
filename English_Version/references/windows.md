@@ -1,6 +1,6 @@
 # Windows
 
-Preserve the framework, product identity, and installation method. Combine with [shared UI](ui.md) for content. Read only sections affected by window, system-entry, or installation work; an ordinary UI change does not start an upgrade.
+Use the framework selected by the project or current task. Preserve product identity and the applicable installation method, and use the [shared UI guidance](ui.md) for content. Read only the affected window, system-entry, or installation sections. Routine UI edits do not automatically trigger an upgrade.
 
 ## Windows, DPI, and input
 
@@ -19,7 +19,17 @@ Preserve the framework, product identity, and installation method. Combine with 
 - Tray menus retain themes, DPI, keyboard, focus, Escape, and outside dismissal. Taskbar and notification-tray entries are separate checks. Release menus, image handles, and background instances on exit.
 - Local services verify exclusive binding, browser-permitted ports, and actual instance/session identity, not just an open port or any HTTP 200. Desktop launch, phone pairing, and maintenance have distinct authorization.
 
+## Permissions and background work
+
+- Check installation scope, process token, and the permissions of each operation separately. Start with ordinary user privileges. Elevate only the process responsible for an explicitly requested privileged action, and preserve an available standard-user path.
+- Exercise initial launch, tray restoration, reconnection, and resume from sleep separately. Do not repeat a declined permission prompt automatically. Hidden windows may have throttled timers, so hardware control and safe shutdown must work independently of page polling.
+- Check measurements, hardware limits, and readback when taking control. Scope protective actions to the device and its sensor sources. Define recovery for driver resets, missing sensors, and competing controllers. Distinguish requested output from actual measurements.
+
 ## Resources and installation
+
+- When replacing a window host, declare runtime dependencies and background executable paths from the actual payload. Update development, build, packaging, installer, and maintenance-exit entry points together. Verify stable data locations, preference migration, and version rollback.
+- Verify launch arguments through the final GUI executable, including host-reserved switches and packaged argument positions. Script-only or background-mode results do not establish successful GUI startup.
+- When an installer runs a maintenance tool from a temporary directory, verify its standalone runtime and dependencies. Exercise status checks and the normal-exit protocol outside both the source tree and the existing installation directory.
 
 - Separate display name, publisher, stable ID, install scope, and data location. Resolve resources from the application/framework, not working directories, source trees, or extractor temporary paths. Renames/upgrades preserve required identity continuity.
 - Track artwork, master, and derivative provenance. Export for actual entries and DPI, then separately verify EXE, window, taskbar, tray, installer, uninstaller, and shortcuts. Build validation and visible display are different evidence.
